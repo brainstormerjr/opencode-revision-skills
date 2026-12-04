@@ -1,0 +1,118 @@
+# revision-notes
+
+A user-scoped OpenCode skill for building **two-layer visual revision packs**:
+
+- **Overview** — the fast map: one big picture per chapter, formulas, one worked example, traps,
+  self-check.
+- **Deep dive** — the full explanation: intuition, symbols, term-by-term meaning, derivation,
+  worked example, what breaks, connections.
+
+The pack is a self-contained HTML, an A4 PDF, and a README, plus an agent-facing `.revision/`
+source tree.
+
+## Install
+
+Copy this folder to:
+
+```text
+~/.config/opencode/skills/revision-notes
+```
+
+Dependencies:
+
+```bash
+pip install weasyprint cairosvg pillow
+# Debian/Ubuntu
+sudo apt install poppler-utils fonts-noto
+# macOS
+brew install poppler
+```
+
+Check:
+
+```bash
+python3 scripts/doctor.py
+```
+
+## Quick start
+
+```bash
+SKILL_DIR="$HOME/.config/opencode/skills/revision-notes"
+
+python3 "$SKILL_DIR/scripts/new_notes.py" \
+  --dir revision/my-final \
+  --title "Final Revision" \
+  --title-accent "Weeks 4–12" \
+  --course "FINA4303" \
+  --topics "Topic A,Topic B,Topic C"
+
+python3 "$SKILL_DIR/scripts/extract_sources.py" --dir revision/my-final handout1.pdf handout2.pdf
+
+# edit revision/my-final/.revision/meta.json and parts/*.html
+# build the overview first and tell the user it is ready
+python3 "$SKILL_DIR/scripts/build.py" --dir revision/my-final --layer overview
+
+# then write the deep dive in parts-deep/*.html
+python3 "$SKILL_DIR/scripts/build.py" --dir revision/my-final --layer deep
+
+python3 "$SKILL_DIR/scripts/validate.py" --dir revision/my-final
+python3 "$SKILL_DIR/scripts/qa.py" --dir revision/my-final --layer all
+```
+
+`build.py` with no `--layer` builds the overview first, prints that it is ready, then builds the
+deep dive.
+
+Then load `revision-tutor` (the skill does this automatically at the end of a normal run).
+
+## Artifacts
+
+| Path | Audience | Purpose |
+|---|---|---|
+| `README.md` | user + agent | index, coverage, how to use, tutor prompts |
+| `notes.pdf` | user | overview, print/tablet |
+| `notes.html` | user | overview, browser, self-contained |
+| `deep-dive.pdf` | user | deep dive, print/tablet |
+| `deep-dive.html` | user | deep dive, browser, self-contained |
+| `.revision/meta.json` | agent | topics, layers, deep config, sources, exam, style |
+| `.revision/parts/` | agent | editable overview chapters |
+| `.revision/parts-deep/` | agent | editable deep-dive chapters |
+| `.revision/notes.css` | agent | design system |
+| `.revision/page-map.json` | agent | overview topic → PDF page |
+| `.revision/deep-page-map.json` | agent | deep-dive topic → PDF page |
+| `.revision/qa/` | agent | overview page renders, contact sheets, report |
+| `.revision/qa-deep/` | agent | deep-dive page renders, contact sheets, report |
+| `.revision/tutor/questions.md` | both | gaps logged by the tutor |
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `doctor.py` | checks WeasyPrint, poppler, cairosvg, Pillow |
+| `new_notes.py` | scaffolds a two-layer pack from the examples |
+| `extract_sources.py` | extracts PDF/doc text into `.revision/source-text` |
+| `build.py` | builds overview and/or deep dive + README + page maps |
+| `validate.py` | checks IDs, placeholders, external assets, both layers |
+| `qa.py` | renders pages, flags blank/sparse pages, builds contact sheets per layer |
+| `paginate.py` | maps topic IDs to PDF pages for either layer |
+| `locate.py` | finds packs and fallback note files |
+| `context.py` | prints a topic’s text for the tutor |
+| `safe_chart.py` | rasterises inline SVG to PNG data URIs |
+
+## Design
+
+- A4, 15 mm top/bottom, 13 mm sides.
+- One accent colour per chapter; palette in `assets/design-tokens.md`.
+- Component snippets in `assets/components.md` (overview + deep-dive patterns).
+- SVG recipes in `assets/chart-recipes.md`.
+- Content method in `references/content-playbook.md` (§2 overview spine, §4 deep-dive ladder).
+- Pre-handoff checklist in `references/quality-checklist.md`.
+
+## Why HTML + PDF?
+
+HTML is the master format: diagrams, formula cards, colour, tables, and responsive layout are all
+easy to author and edit. PDF is the stable artifact for printing and annotating. Both HTML files are
+self-contained, so they work offline and do not depend on a build server.
+
+## License
+
+MIT-style personal use. Adapt it to your course.

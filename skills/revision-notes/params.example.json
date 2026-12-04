@@ -1,0 +1,62 @@
+{
+  "course": "FINA4303",
+  "slug": "fina4303-final-w4-12",
+  "title": "Final Revision",
+  "title_accent": "Weeks 4–12",
+  "subtitle": "A visual guide to the second half of the course.",
+  "kicker": "HKUST · FINA4303 · Fall 2026",
+  "topics": [
+    "Interest rate trees",
+    "Repurchase agreements",
+    "Bond futures",
+    "Short-term rates",
+    "Interest rate swaps",
+    "Credit default swaps",
+    "Mortgages and MBS",
+    "Fixed income options"
+  ],
+  "sources": [
+    "week4_handout_trees.pdf",
+    "week5_handout_repo.pdf",
+    "week6_handout_futures.pdf",
+    "week7_handout_short_rates.pdf",
+    "week8_handout_swaps.pdf",
+    "week9_handout_cds.pdf",
+    "week10_handout_mortgages.pdf",
+    "week12_options.pdf"
+  ],
+  "output": "revision/fina4303-final-w4-12",
+  "emphasis": [
+    "calculations",
+    "exam traps",
+    "textbook references"
+  ],
+  "exam": {
+    "when": "Thu 10 Dec · 4:30–6:30 pm",
+    "coverage": "Weeks 4–12 · Ch. 7–16",
+    "format": "2 hours · closed book"
+  },
+  "style": {
+    "visual": "high",
+    "tone": "concise",
+    "accent": "#f59e0b"
+  },
+  "textbook": "Tuckman & Serrat, Fixed Income Securities, 4th ed.",
+  "layers": ["overview", "deep"],
+  "depth": "dual",
+  "audience": "undergraduate finance",
+  "language": "en",
+  "include": [
+    "formula-sheet",
+    "worked-examples",
+    "self-check",
+    "study-plan",
+    "textbook-refs",
+    "deep-dive"
+  ],
+  "exclude": [
+    "group project"
+  ],
+  "overview_budget": "3-5 pages/topic",
+  "deep_budget": null
+}

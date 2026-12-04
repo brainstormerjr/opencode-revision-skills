@@ -1,0 +1,90 @@
+<section class="chapter" id="{{ID}}" style="--c:{{COLOR}}; --cl:{{LIGHT}}; --cm:{{MID}}">
+  <header class="chapter-head">
+    <div class="chapter-num">{{NUM}}</div>
+    <div class="chapter-body">
+      <div class="chapter-kicker">{{WEEK}} · {{TEXTBOOK}}</div>
+      <h2>{{TITLE}}</h2>
+      <p class="lede">{{DESC}}</p>
+    </div>
+    <div class="chapter-mark"><span class="weight">{{WEIGHT}}</span><div class="dots">{{DOTS}}</div></div>
+  </header>
+
+  <div class="callout key">
+    <span class="label">The one idea</span>
+    <p>State the single mental model for this chapter in two or three short sentences. If the reader remembers only one thing, this is it.</p>
+  </div>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 800 180" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="ar-{{ID}}" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="{{COLOR}}"/></marker></defs>
+      <rect x="30" y="55" width="190" height="70" rx="10" fill="{{LIGHT}}" stroke="{{COLOR}}" stroke-width="2"/>
+      <text x="125" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="{{COLOR}}">1 · Identify</text>
+      <text x="125" y="105" text-anchor="middle" font-size="11" fill="#475569">what is given</text>
+      <line x1="225" y1="90" x2="300" y2="90" stroke="{{COLOR}}" stroke-width="2" marker-end="url(#ar-{{ID}})"/>
+      <rect x="305" y="55" width="190" height="70" rx="10" fill="{{LIGHT}}" stroke="{{COLOR}}" stroke-width="2"/>
+      <text x="400" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="{{COLOR}}">2 · Choose</text>
+      <text x="400" y="105" text-anchor="middle" font-size="11" fill="#475569">the formula / rule</text>
+      <line x1="500" y1="90" x2="575" y2="90" stroke="{{COLOR}}" stroke-width="2" marker-end="url(#ar-{{ID}})"/>
+      <rect x="580" y="55" width="190" height="70" rx="10" fill="{{LIGHT}}" stroke="{{COLOR}}" stroke-width="2"/>
+      <text x="675" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="{{COLOR}}">3 · Check</text>
+      <text x="675" y="105" text-anchor="middle" font-size="11" fill="#475569">units, sign, sanity</text>
+    </svg>
+    <div class="svg-cap">Replace this with the chapter’s real picture: a tree, cash-flow map, timeline, or decision flow.</div>
+  </div>
+
+  <h3><span class="h3n">{{NUM}}.1</span>Key mechanics</h3>
+  <p>Write short paragraphs. One idea per paragraph. Define every symbol the first time it appears.</p>
+
+  <div class="cards three">
+    <div class="card"><h5>Definition</h5><p>What the object is, in plain language.</p></div>
+    <div class="card"><h5>Driver</h5><p>What makes it move or change.</p></div>
+    <div class="card"><h5>Decision rule</h5><p>The rule you apply in an exam question.</p></div>
+  </div>
+
+  <div class="formula">
+    <div class="flabel">The formula you must know</div>
+    <div class="fbody">V = <span class="frac"><span class="num">cash flow</span><span class="den">1 + r</span></span></div>
+    <div class="fnote">Define each symbol and state the compounding / accrual convention.</div>
+  </div>
+
+  <h3><span class="h3n">{{NUM}}.2</span>Compare the cases</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Case</th><th>What changes</th><th>Exam signal</th></tr></thead>
+      <tbody>
+        <tr><td>Base case</td><td>Nothing</td><td>“Find the value”</td></tr>
+        <tr><td>Shock</td><td>One input moves</td><td>“What happens if…”</td></tr>
+        <tr><td>Hedge</td><td>Offset the exposure</td><td>“How many contracts?”</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout exam">
+    <span class="label">Worked example</span>
+    <p>Use one clean set of numbers from a homework, quiz, or lecture. Show the setup first, then the arithmetic, then a one-line sanity check.</p>
+  </div>
+
+  <div class="callout trap">
+    <span class="label">Common exam traps</span>
+    <ul>
+      <li>State the unit error that costs marks.</li>
+      <li>State the sign / direction error.</li>
+      <li>State the convention error.</li>
+      <li>State the “looks right but is wrong” shortcut.</li>
+    </ul>
+  </div>
+
+  <div class="callout check">
+    <span class="label">Check yourself · answers below</span>
+    <table class="qa">
+      <tr><td class="q">1. A short conceptual question?</td><td class="a">A one-line answer.</td></tr>
+      <tr><td class="q">2. A short calculation?</td><td class="a">The setup and result.</td></tr>
+      <tr><td class="q">3. A direction / sign question?</td><td class="a">The answer and why.</td></tr>
+    </table>
+  </div>
+
+  <div class="callout ref">
+    <span class="label">Read further · textbook</span>
+    <p><strong>Chapter X</strong> “Chapter title.” Read the sections on … for the derivation and the worked exhibits.</p>
+  </div>
+</section>

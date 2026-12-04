@@ -1,0 +1,129 @@
+<section class="chapter" id="{{ID}}" style="--c:{{COLOR}}; --cl:{{LIGHT}}; --cm:{{MID}}">
+  <header class="chapter-head">
+    <div class="chapter-num">{{NUM}}</div>
+    <div class="chapter-body">
+      <div class="chapter-kicker">{{WEEK}} · {{TEXTBOOK}}</div>
+      <h2>{{TITLE}}</h2>
+      <p class="lede">{{DESC}}</p>
+    </div>
+    <div class="chapter-mark"><span class="weight">DEEP DIVE</span><div class="dots">{{DOTS}}</div></div>
+  </header>
+
+  <div class="callout key">
+    <span class="label">The one-line answer</span>
+    <p>State the whole idea in one or two plain sentences. No symbols yet. This is the sentence the reader should remember after the chapter.</p>
+  </div>
+
+  <h3><span class="h3n">{{NUM}}.1</span>Why this exists</h3>
+  <p>Start with the problem this concept solves. Use a concrete situation, an analogy, or a before/after comparison. Do not open with a formal definition. The reader should feel why the idea is needed before seeing the machinery.</p>
+  <p>Then make the analogy precise. Say which object in the analogy maps to which object in the model. Keep the sentences short.</p>
+
+  <div class="callout exam">
+    <span class="label">A concrete picture</span>
+    <p>Put a small example, text diagram, or timeline here. Show the mechanism in one glance: what moves, in which direction, and what is being pulled back or offset.</p>
+  </div>
+
+  <h3><span class="h3n">{{NUM}}.2</span>The setup, symbol by symbol</h3>
+  <p>Define the object before you write the equation. State the convention: annual or semiannual, price or rate, long or short, discrete or continuous.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units / convention</th></tr></thead>
+      <tbody>
+        <tr><td>x</td><td>What it is in plain language</td><td>Units, sign, annual/semiannual</td></tr>
+        <tr><td>θ</td><td>What it is in plain language</td><td>Units, sign, annual/semiannual</td></tr>
+        <tr><td>σ</td><td>What it is in plain language</td><td>Units, sign, annual/semiannual</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="h3n">{{NUM}}.3</span>The formula, term by term</h3>
+  <div class="formula">
+    <div class="flabel">The core equation</div>
+    <div class="fbody">V = f(x, t)</div>
+    <div class="fnote">State the convention and what is held fixed.</div>
+  </div>
+
+  <p>Read the formula out loud in words. Then take each term separately:</p>
+
+  <div class="cards three">
+    <div class="card"><h5>First term</h5><p>What it does. Why it has that sign. What happens if it is zero.</p></div>
+    <div class="card"><h5>Second term</h5><p>What it does. Which variable it responds to. First-order or second-order effect.</p></div>
+    <div class="card"><h5>Third term</h5><p>What it does. Why it is often the term students forget.</p></div>
+  </div>
+
+  <h3><span class="h3n">{{NUM}}.4</span>Where it comes from</h3>
+  <p>Show the derivation only for the steps that matter. One algebraic step per line. Say what cancels and why. If a step is a standard result, name it and move on.</p>
+
+  <div class="flow">
+    <div class="step"><b>1 · Start</b>Write the definition or the law.</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>2 · Substitute</b>Put in the model for the underlying variable.</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>3 · Expand</b>Keep the terms that survive; drop higher-order terms.</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>4 · Interpret</b>Name each surviving term in financial language.</div>
+  </div>
+
+  <div class="callout key">
+    <span class="label">The step that matters</span>
+    <p>Point to the one line where the intuition becomes algebra — the cancellation, the second-order term, the sign flip, or the no-arbitrage condition. Explain that line slowly.</p>
+  </div>
+
+  <h3><span class="h3n">{{NUM}}.5</span>Worked example</h3>
+  <p>Use one clean set of numbers from a homework, quiz, or lecture. Show the setup first. Then substitute. Then state the result with units. Then do a one-line sanity check.</p>
+
+  <div class="callout exam">
+    <span class="label">Setup → substitution → result → check</span>
+    <p><strong>Setup:</strong> list the inputs and the convention.</p>
+    <p><strong>Substitution:</strong> write the formula with the numbers in the right units.</p>
+    <p><strong>Result:</strong> give the value and the sign.</p>
+    <p><strong>Check:</strong> does the direction make sense? Is the magnitude plausible?</p>
+  </div>
+
+  <h3><span class="h3n">{{NUM}}.6</span>What the result means</h3>
+  <p>Translate the algebra back into finance. What would a trader, investor, or risk manager conclude? Which term dominates in the short run? Which dominates in the long run?</p>
+
+  <div class="two-col">
+    <div>
+      <h4>If the input rises</h4>
+      <p>Trace the effect through the formula. Name the sign and the mechanism.</p>
+    </div>
+    <div>
+      <h4>If the input falls</h4>
+      <p>Trace the reverse effect. Say whether it is symmetric. If not, explain the asymmetry.</p>
+    </div>
+  </div>
+
+  <h3><span class="h3n">{{NUM}}.7</span>What breaks, and what it connects to</h3>
+  <p>State the assumptions. Say what happens when they fail. Connect forward to the next chapter: which later formula reuses this result?</p>
+
+  <div class="callout warn">
+    <span class="label">What breaks</span>
+    <p>Name the assumption, the case where it fails, and the symptom. Example: “The model assumes one factor; if the short and long ends move independently, this formula will understate the risk.”</p>
+  </div>
+
+  <div class="callout trap">
+    <span class="label">Common mistakes</span>
+    <ul>
+      <li>The symbol / unit error that costs marks.</li>
+      <li>The sign or direction error.</li>
+      <li>The “looks right but is wrong” shortcut.</li>
+      <li>The confusion between this concept and the next one.</li>
+    </ul>
+  </div>
+
+  <div class="callout check">
+    <span class="label">Check yourself · answers below</span>
+    <table class="qa">
+      <tr><td class="q">1. A conceptual question that tests the one-line answer.</td><td class="a">A short answer, with the reason.</td></tr>
+      <tr><td class="q">2. A calculation with different numbers from the worked example.</td><td class="a">The setup and the result.</td></tr>
+      <tr><td class="q">3. A “what if” or sign question.</td><td class="a">The direction and the mechanism.</td></tr>
+    </table>
+  </div>
+
+  <div class="callout ref">
+    <span class="label">Read further · textbook</span>
+    <p><strong>Chapter X</strong> “Chapter title.” Read the sections on … for the derivation, the assumptions, and the worked exhibits. Then return here and re-do the example without looking.</p>
+  </div>
+</section>
