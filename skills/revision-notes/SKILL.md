@@ -255,6 +255,8 @@ If the `skill` tool is unavailable, tell the user to run `/revision-tutor`.
 └── .revision/             # agent-facing
     ├── meta.json          # topics, layers, deep config, sources, exam, style
     ├── notes.css          # shared design system
+    ├── assets/            # MathJax bundle + license
+    ├── scripts/math/       # optional Node MathJax pre-renderer
     ├── parts/             # overview chapter fragments
     ├── parts-deep/        # deep-dive chapter fragments
     ├── source-text/       # extracted text (optional)
@@ -306,6 +308,35 @@ Why this split:
   probably still an overview. If it is longer than 15, split it or move institutional detail to a
   box.
 - Do not repeat the overview verbatim. Rebuild from the ground up.
+
+## 4b. Mathematics (LaTeX)
+
+Use LaTeX for mathematical notation. The build pipeline renders it to MathJax SVG.
+
+- Inline: `\( ... \)`
+- Display: `\[ ... \]` or `$$ ... $$`
+- Environments such as `\begin{aligned} ... \end{aligned}` work.
+- Do not wrap math in `<code>` or `<pre>`; MathJax skips those.
+- For new notes, prefer LaTeX over hand-built `<span class="frac">` formulas. The old HTML fraction
+  components remain supported, but LaTeX is more readable and more capable.
+
+How rendering works:
+
+1. **Node + `mathjax-full` installed** → math is pre-rendered to inline SVG. It works in the browser
+   and in the WeasyPrint PDF.
+2. **Node missing** → the HTML includes a bundled MathJax (`assets/mathjax-tex-svg.js`) and renders
+   in the browser. WeasyPrint cannot run JavaScript, so the PDF would show raw TeX. Use
+   `--html-only` or install Node for PDF math.
+3. **Neither** → math stays as raw TeX; warn the user.
+
+Optional Node setup (no `sudo`):
+
+```bash
+cd "$SKILL_DIR/scripts/math"
+npm install
+```
+
+MathJax is Apache-2.0; the bundled license is `assets/MATHJAX_LICENSE`.
 
 ## 5. Visual rules
 

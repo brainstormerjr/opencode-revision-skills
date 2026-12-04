@@ -18,7 +18,7 @@ If you use an AI coding agent (OpenCode, Claude Code, Codex, etc.), paste:
 > Follow `AGENT_INSTALL.md`. Do not use sudo or Homebrew. If PDF tools are missing, use HTML-only
 > mode.
 
-The agent clones the repo to `~/.local/share/opencode-revision-skills` and runs `./install.sh`.
+The agent clones the repo to `~/Git/Personal/opencode-revision-skills` and runs `./install.sh`.
 No system packages, no `sudo`, no Homebrew.
 
 **PDF output is optional.** The skill always produces readable HTML. If WeasyPrint/Poppler are not
@@ -28,8 +28,10 @@ pipeline is an optional extra for people who already have the tools.
 ## Install manually
 
 ```bash
-git clone https://github.com/brainstormerjr/opencode-revision-skills.git
-cd opencode-revision-skills
+mkdir -p ~/Git/Personal
+git clone https://github.com/brainstormerjr/opencode-revision-skills.git \
+  ~/Git/Personal/opencode-revision-skills
+cd ~/Git/Personal/opencode-revision-skills
 ./install.sh
 ```
 
@@ -54,6 +56,12 @@ Manual install: symlink the two folders under `skills/` into `~/.config/opencode
 - `weasyprint`, `cairosvg`, `pillow`
 - Poppler utilities: `pdfinfo`, `pdftotext`, `pdftoppm`
 - Noto fonts (recommended)
+
+**Optional, for PDF math:** Node 18+ and `mathjax-full`:
+
+```bash
+cd skills/revision-notes/scripts/math && npm install
+```
 
 Check the toolchain:
 

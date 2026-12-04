@@ -26,6 +26,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from paginate import build_page_map  # noqa: E402
+import mathrender  # noqa: E402
 
 LAYERS = ("overview", "deep")
 
@@ -376,8 +377,9 @@ def readme(meta: dict, root: Path) -> str:
     return "\n".join(lines)
 
 
-def html_doc(meta: dict, css: str, body: str) -> str:
+def html_doc(meta: dict, css: str, body: str, math_mode: str = "none") -> str:
     title = esc(meta.get("title", "Revision Notes"))
+    math_script = mathrender.browser_script() if math_mode == "browser" else ""
     return f"""<!DOCTYPE html>
 <html lang="{esc(meta.get('language', 'en'))}">
 <head>
@@ -392,6 +394,7 @@ def html_doc(meta: dict, css: str, body: str) -> str:
 {cover(meta)}
 {toc(meta)}
 {body}
+{math_script}
 </body>
 </html>
 """
@@ -441,6 +444,7 @@ def build_layer(root: Path, meta: dict, layer: str, css: str, skip_pdf: bool) ->
         }
 
     body = "\n".join(p.read_text() for p in parts)
+    body, math_mode = mathrender.render(body)
     doc_meta = dict(meta)
     doc_meta.update(cfg["doc"])
 
@@ -451,7 +455,17 @@ def build_layer(root: Path, meta: dict, layer: str, css: str, skip_pdf: bool) ->
 
     html_out = root / cfg["html"]
     pdf_out = root / cfg["pdf"]
-    html_out.write_text(html_doc(doc_meta, css, body))
+    html_out.write_text(html_doc(doc_meta, css, body, math_mode))
+    if math_mode == "browser" and not skip_pdf:
+        warnings.append(
+            f"{layer}: math found, but Node/MathJax is unavailable; "
+            "the PDF will show raw TeX. Use --html-only or install Node + mathjax-full."
+        )
+    elif math_mode == "browser-missing":
+        warnings.append(
+            f"{layer}: math found, but neither Node/MathJax nor the browser bundle is available; "
+            "math will show as raw TeX."
+        )
 
     pages = None
     page_map = {}
@@ -470,6 +484,7 @@ def build_layer(root: Path, meta: dict, layer: str, css: str, skip_pdf: bool) ->
         "pages": pages,
         "page_map": None if skip_pdf else cfg["page_map"],
         "parts": cfg["parts"],
+        "math": math_mode,
         "warnings": warnings,
     }
 

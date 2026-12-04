@@ -39,6 +39,16 @@
 - [ ] Paragraphs carry the reasoning; bullets are only inventories, traps, or checks.
 - [ ] The deep dive is not the overview with longer bullets.
 
+## Mathematics
+
+- [ ] Inline math uses `\( ... \)`; display uses `\[ ... \]` or `$$ ... $$`.
+- [ ] No math inside `<code>` or `<pre>` (MathJax skips those by design).
+- [ ] MathJax pre-rendered with Node for PDFs; if not, the build used `--html-only` or warned.
+- [ ] No raw `\[` / `\(` visible in the PDF.
+- [ ] Display equations do not split across pages.
+- [ ] Currency such as `$5` is not parsed as math.
+- [ ] Math font size matches the surrounding text.
+
 ## Accuracy
 
 - [ ] Conventions stated once and used consistently.

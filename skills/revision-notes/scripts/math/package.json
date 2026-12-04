@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Server-side MathJax rendering for revision-notes PDFs",
+  "dependencies": {
+    "mathjax-full": "^3.2.2"
+  }
+}

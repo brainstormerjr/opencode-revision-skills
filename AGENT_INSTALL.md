@@ -19,13 +19,13 @@ Use this file when the user says something like:
 ### 1. Choose a user-owned install directory
 
 ```bash
-mkdir -p "$HOME/.local/share"
+mkdir -p "$HOME/Git/Personal"
 ```
 
 The examples below use:
 
 ```text
-$HOME/.local/share/opencode-revision-skills
+$HOME/Git/Personal/opencode-revision-skills
 ```
 
 ### 2. Download the repo
@@ -34,15 +34,15 @@ If `git` exists:
 
 ```bash
 git clone --depth 1 https://github.com/brainstormerjr/opencode-revision-skills.git \
-  "$HOME/.local/share/opencode-revision-skills"
+  "$HOME/Git/Personal/opencode-revision-skills"
 ```
 
 If `git` is missing, use the tarball:
 
 ```bash
-mkdir -p "$HOME/.local/share/opencode-revision-skills"
+mkdir -p "$HOME/Git/Personal/opencode-revision-skills"
 curl -L https://github.com/brainstormerjr/opencode-revision-skills/archive/refs/heads/main.tar.gz \
-  | tar -xz --strip-components=1 -C "$HOME/.local/share/opencode-revision-skills"
+  | tar -xz --strip-components=1 -C "$HOME/Git/Personal/opencode-revision-skills"
 ```
 
 No `sudo` is needed for either path.
@@ -50,7 +50,7 @@ No `sudo` is needed for either path.
 ### 3. Link the skills into OpenCode
 
 ```bash
-cd "$HOME/.local/share/opencode-revision-skills"
+cd "$HOME/Git/Personal/opencode-revision-skills"
 ./install.sh
 ```
 
@@ -72,10 +72,22 @@ python3 --version
 The skill needs Python 3.9 or newer to build the HTML pack. If `python3` is missing, ask the user to
 install it from <https://www.python.org/downloads/> — the macOS installer does not need `sudo`.
 
-### 5. Check optional PDF tools
+### 5. Optional: enable PDF math
+
+Math is rendered to MathJax SVG. If Node is available, install the small Node renderer:
 
 ```bash
-cd "$HOME/.local/share/opencode-revision-skills/skills/revision-notes"
+cd "$HOME/Git/Personal/opencode-revision-skills/skills/revision-notes/scripts/math"
+npm install
+```
+
+No `sudo`. If Node is missing, math still renders in the HTML via the bundled MathJax; use
+`--html-only` for math-heavy packs, or print the HTML from the browser.
+
+### 6. Check optional PDF tools
+
+```bash
+cd "$HOME/Git/Personal/opencode-revision-skills/skills/revision-notes"
 python3 scripts/doctor.py
 ```
 
@@ -92,7 +104,7 @@ Then tell the user:
 > The notes are ready as HTML. Open `notes.html` (overview) and `deep-dive.html` (full explanations)
 > in a browser. Use the browser's Print → Save as PDF if you want a PDF.
 
-### 6. Finish
+### 7. Finish
 
 Tell the user to restart OpenCode or reload the session. Then they can say:
 

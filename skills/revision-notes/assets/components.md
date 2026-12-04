@@ -231,3 +231,34 @@ Rules for the deep dive:
 - Add a “what breaks” box: assumptions and failure symptoms.
 - Add a “connections” paragraph: which later chapter reuses the result.
 - Do not repeat the overview verbatim. Rebuild the topic from the ground up.
+
+## Mathematics (LaTeX)
+
+Prefer LaTeX for notation. Write it directly in the HTML:
+
+```html
+<p>Inline: \(\mathbf{A}\mathbf{x} = \lambda \mathbf{x}\).</p>
+
+<div class="formula">
+  <div class="flabel">Eigenvalue equation</div>
+  <div class="fbody">\[\det(\mathbf{A} - \lambda \mathbf{I}) = 0\]</div>
+  <div class="fnote">\(\lambda\) is an eigenvalue.</div>
+</div>
+
+\[
+\begin{aligned}
+\nabla f(\mathbf{x}) &= \mathbf{A}\mathbf{x} - \mathbf{b}, \\
+\mathbf{x}_{t+1} &= \mathbf{x}_t - \eta \nabla f(\mathbf{x}_t).
+\end{aligned}
+\]
+```
+
+Supported delimiters: `\(...\)` inline; `\[...\]` and `$$...$$` display. Inline `$...$` is intentionally not supported because it is ambiguous with currency.
+Environments such as `aligned`, `matrix`, `cases`, and `pmatrix` work.
+
+Rules:
+
+- Do not put math inside `<code>` or `<pre>`.
+- Do not hand-build fractions for new notes; use `\frac`, `\sum`, `\sqrt`, `\mathbf`, `\mathbb`.
+- Keep display equations inside a `.formula` or a `.math-display` wrapper.
+- If MathJax cannot render an expression, it leaves the raw TeX visible; check the PDF.

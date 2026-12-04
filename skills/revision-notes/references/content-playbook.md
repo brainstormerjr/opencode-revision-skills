@@ -219,6 +219,25 @@ to a box.
 The deep dive can be longer than the overview by design. Do not apologise for length; apologise for
 padding.
 
+## 4c. Mathematics
+
+Write math in LaTeX. The build pipeline renders it to MathJax SVG.
+
+- Inline: `\( ... \)`. Inline `$...$` is not supported because it conflicts with currency.
+- Display: `\[ ... \]` (or `$$ ... $$`).
+- Use `\begin{aligned}`, `\begin{pmatrix}`, `\begin{cases}`, `\frac`, `\sum`, `\sqrt`,
+  `\mathbf`, `\mathbb`, `\operatorname`.
+- Do not put math inside `<code>` or `<pre>`.
+- Do not hand-build fractions for new notes. LaTeX is clearer and handles CS notation far better.
+- For a numbered display, put it in a `.formula` box; otherwise use a standalone `\[ ... \]`.
+
+Rendering modes:
+
+1. Node + `mathjax-full` → pre-rendered SVG; works in HTML and PDF.
+2. Node missing → browser MathJax bundle; HTML works, PDF shows raw TeX. Use `--html-only` or install
+   Node (`cd scripts/math && npm install`).
+3. Neither → raw TeX; warn the user.
+
 ## 5. Choose visuals that do work
 
 | If the idea is… | Use… |

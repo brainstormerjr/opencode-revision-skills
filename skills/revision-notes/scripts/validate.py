@@ -13,15 +13,19 @@ def check_html(path: Path, label: str, errors: list[str], warnings: list[str]) -
         errors.append(f"{label}: {path.name} missing; run build.py")
         return ""
     text = path.read_text()
+    visible = re.sub(r"<script\b[\s\S]*?</script>", "", text, flags=re.I)
+    visible = re.sub(r"<style\b[\s\S]*?</style>", "", visible, flags=re.I)
     for token in ("__ACCENT__", "__FOOTER__", "{{"):
-        if token in text:
+        if token in visible:
             errors.append(f"{label}: unresolved template token in {path.name}: {token}")
-    for m in re.finditer(r'(?:src|href)="([^"]+)"', text):
+    for m in re.finditer(r'(?:src|href)="([^"]+)"', visible):
         url = m.group(1)
         if url.startswith(("http://", "https://", "file://")):
             errors.append(f"{label}: external asset/reference in {path.name}: {url}")
     if "<script" in text.lower():
-        warnings.append(f"{label}: {path.name} contains <script>; the PDF may ignore it")
+        warnings.append(
+            f"{label}: {path.name} uses a runtime script (math browser fallback); PDF may ignore it"
+        )
     if len(text.encode()) > 12_000_000:
         warnings.append(f"{label}: {path.name} is larger than 12 MB; consider compressing images")
     return text

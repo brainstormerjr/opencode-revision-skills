@@ -44,6 +44,23 @@ python3 scripts/build.py --dir revision/my-final --html-only
 
 Open `notes.html` / `deep-dive.html` and print to PDF from the browser. No system install is required.
 
+## Mathematics
+
+Write LaTeX directly in the HTML: `\( ... \)` inline and `\[ ... \]` display. The build pipeline
+renders it to MathJax SVG.
+
+- **Node + `mathjax-full`** → math is pre-rendered, so both HTML and PDF work.
+- **No Node** → the HTML includes a bundled MathJax and renders in the browser. PDF math needs Node,
+  so use `--html-only` or install Node.
+- Setup for PDF math:
+
+  ```bash
+  cd scripts/math
+  npm install
+  ```
+
+No `sudo` is required. MathJax is Apache-2.0; see `assets/MATHJAX_LICENSE`.
+
 ## Quick start
 
 ```bash
@@ -108,6 +125,8 @@ Then load `revision-tutor` (the skill does this automatically at the end of a no
 | `locate.py` | finds packs and fallback note files |
 | `context.py` | prints a topic’s text for the tutor |
 | `safe_chart.py` | rasterises inline SVG to PNG data URIs |
+| `mathrender.py` | pre-renders LaTeX to MathJax SVG; browser fallback |
+| `scripts/math/render.js` | Node MathJax renderer (optional, for PDF math) |
 
 ## Design
 

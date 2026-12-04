@@ -10,6 +10,7 @@ from __future__ import annotations
 import importlib.util
 import shutil
 import sys
+from pathlib import Path
 
 CHECKS = [
     ("python3", "required", "Python 3.9+ (needed to build the HTML pack)"),
@@ -51,6 +52,14 @@ def main() -> int:
                 missing_core.append(name)
             else:
                 missing_optional.append(name)
+
+    mathjax = (Path(__file__).resolve().parent / "math" / "node_modules" / "mathjax-full")
+    print("\nMath rendering")
+    print(f"  node:       {'found' if shutil.which('node') else 'missing'} (optional)")
+    print(f"  mathjax-full: {'installed' if mathjax.exists() else 'missing'} (optional)")
+    print("  Node + mathjax-full: embed MathJax SVG in HTML and PDF.")
+    print("  Browser fallback: math renders in HTML; use HTML-only if PDF tools are missing.")
+    print("  Setup for PDF math: cd scripts/math && npm install")
 
     print("\nHTML-only mode")
     print("  The skill can build notes.html / deep-dive.html without any of the optional PDF tools.")
