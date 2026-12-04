@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Check the tools needed to build and QA revision notes."""
+"""Check the tools needed to build and QA revision notes.
+
+The skill itself installs with only Python. PDF generation is an optional
+extra: HTML-only mode works on a clean macOS/Linux machine with no Homebrew,
+no sudo, and no Poppler.
+"""
 from __future__ import annotations
 
 import importlib.util
@@ -7,13 +12,13 @@ import shutil
 import sys
 
 CHECKS = [
-    ("python3", "required", "Python 3.9+"),
-    ("weasyprint", "required", "HTML -> PDF renderer"),
-    ("pdftoppm", "required", "PDF -> PNG (QA contact sheets)"),
-    ("pdfinfo", "required", "PDF metadata / page count"),
-    ("pdftotext", "required", "PDF text extraction / page map"),
-    ("cairosvg", "recommended", "SVG -> PNG (prevents WeasyPrint chart clipping)"),
-    ("PIL", "recommended", "Pillow: QA contact sheets and blank-page checks"),
+    ("python3", "required", "Python 3.9+ (needed to build the HTML pack)"),
+    ("weasyprint", "optional", "HTML -> PDF renderer (enables PDF output)"),
+    ("pdftoppm", "optional", "PDF -> PNG (QA contact sheets)"),
+    ("pdfinfo", "optional", "PDF metadata / page count"),
+    ("pdftotext", "optional", "PDF text extraction / page map"),
+    ("cairosvg", "optional", "SVG -> PNG (prevents WeasyPrint chart clipping)"),
+    ("PIL", "optional", "Pillow: QA contact sheets and blank-page checks"),
     ("fc-list", "optional", "font inspection"),
 ]
 
@@ -23,7 +28,8 @@ def module_ok(name: str) -> bool:
 
 
 def main() -> int:
-    missing_required = []
+    missing_core = []
+    missing_optional = []
     print("revision-notes · dependency check\n")
     for name, level, why in CHECKS:
         if name == "python3":
@@ -42,17 +48,27 @@ def main() -> int:
         if not ok:
             print(f"    why: {why}")
             if level == "required":
-                missing_required.append(name)
+                missing_core.append(name)
+            else:
+                missing_optional.append(name)
 
-    print("\nInstall hints")
-    print("  pip install weasyprint cairosvg pillow")
-    print("  Debian/Ubuntu: sudo apt install poppler-utils fonts-noto")
-    print("  macOS: brew install poppler && pip install weasyprint cairosvg pillow")
+    print("\nHTML-only mode")
+    print("  The skill can build notes.html / deep-dive.html without any of the optional PDF tools.")
+    print("  Open the HTML in a browser and print to PDF if you want a PDF copy.")
+    print("  No sudo, Homebrew, or system package install is required.")
 
-    if missing_required:
-        print("\nMissing required tools: " + ", ".join(missing_required))
+    if missing_optional:
+        print("\nOptional PDF tools missing: " + ", ".join(missing_optional))
+        print("  To enable automated PDF output later, install WeasyPrint + Poppler.")
+        print("  macOS (existing Homebrew): brew install pango libffi poppler")
+        print("  Debian/Ubuntu: sudo apt install poppler-utils fonts-noto")
+        print("  Python packages: pip install weasyprint cairosvg pillow")
+
+    if missing_core:
+        print("\nMissing required core: " + ", ".join(missing_core))
+        print("  Install Python 3.9+ without sudo from https://www.python.org/downloads/")
         return 1
-    print("\nAll required tools are present.")
+    print("\nCore is ready. Optional PDF tools are not required to install or use the skill.")
     return 0
 
 

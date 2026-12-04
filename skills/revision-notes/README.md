@@ -7,8 +7,8 @@ A user-scoped OpenCode skill for building **two-layer visual revision packs**:
 - **Deep dive** — the full explanation: intuition, symbols, term-by-term meaning, derivation,
   worked example, what breaks, connections.
 
-The pack is a self-contained HTML, an A4 PDF, and a README, plus an agent-facing `.revision/`
-source tree.
+The pack is self-contained HTML, an optional A4 PDF, and a README, plus an agent-facing
+`.revision/` source tree.
 
 ## Install
 
@@ -18,7 +18,9 @@ Copy this folder to:
 ~/.config/opencode/skills/revision-notes
 ```
 
-Dependencies:
+**Core dependency:** Python 3.9+ only. No `sudo`, Homebrew, or system packages are needed.
+
+**Optional PDF tools:**
 
 ```bash
 pip install weasyprint cairosvg pillow
@@ -33,6 +35,14 @@ Check:
 ```bash
 python3 scripts/doctor.py
 ```
+
+If only the optional PDF tools are missing, `doctor.py` still succeeds. Build HTML-only:
+
+```bash
+python3 scripts/build.py --dir revision/my-final --html-only
+```
+
+Open `notes.html` / `deep-dive.html` and print to PDF from the browser. No system install is required.
 
 ## Quick start
 
@@ -51,6 +61,7 @@ python3 "$SKILL_DIR/scripts/extract_sources.py" --dir revision/my-final handout1
 # edit revision/my-final/.revision/meta.json and parts/*.html
 # build the overview first and tell the user it is ready
 python3 "$SKILL_DIR/scripts/build.py" --dir revision/my-final --layer overview
+# if PDF tools are missing: add --html-only to either build command
 
 # then write the deep dive in parts-deep/*.html
 python3 "$SKILL_DIR/scripts/build.py" --dir revision/my-final --layer deep
@@ -87,7 +98,7 @@ Then load `revision-tutor` (the skill does this automatically at the end of a no
 
 | Script | What it does |
 |---|---|
-| `doctor.py` | checks WeasyPrint, poppler, cairosvg, Pillow |
+| `doctor.py` | checks Python; reports optional PDF tools without failing |
 | `new_notes.py` | scaffolds a two-layer pack from the examples |
 | `extract_sources.py` | extracts PDF/doc text into `.revision/source-text` |
 | `build.py` | builds overview and/or deep dive + README + page maps |

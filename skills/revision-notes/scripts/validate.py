@@ -105,10 +105,10 @@ def main() -> int:
         if pdf_path.stat().st_size < 10_000:
             warnings.append("overview: notes.pdf looks very small")
     else:
-        warnings.append("overview: notes.pdf missing (build without --skip-pdf for the handoff)")
+        warnings.append("overview: notes.pdf missing (HTML-only pack; use notes.html and print from the browser)")
 
     if not (rev / "page-map.json").exists():
-        warnings.append("overview: page-map.json missing; tutor page citations will be weaker")
+        warnings.append("overview: page-map.json missing; page citations unavailable in HTML-only mode")
 
     # ---------- deep dive ----------
     deep = meta.get("deep", {})
@@ -139,10 +139,10 @@ def main() -> int:
             if deep_pdf.stat().st_size < 10_000:
                 warnings.append("deep: deep-dive.pdf looks very small")
         else:
-            warnings.append("deep: deep-dive.pdf missing; overview is usable but the deep layer is incomplete")
+            warnings.append("deep: deep-dive.pdf missing (HTML-only pack; use deep-dive.html)")
 
         if not (rev / deep.get("page_map", "deep-page-map.json")).exists():
-            warnings.append("deep: deep-page-map.json missing; deep-dive page citations will be weaker")
+            warnings.append("deep: deep-page-map.json missing; page citations unavailable in HTML-only mode")
 
         if not (rev / deep.get("parts", "parts-deep")).exists():
             errors.append("deep: parts-deep/ missing while meta.deep.enabled is true")

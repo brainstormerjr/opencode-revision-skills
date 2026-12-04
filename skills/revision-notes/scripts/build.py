@@ -478,7 +478,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=".", help="pack directory")
     ap.add_argument("--layer", choices=("all", "overview", "deep"), default="all")
-    ap.add_argument("--skip-pdf", action="store_true")
+    ap.add_argument("--skip-pdf", action="store_true", help="write HTML and README only")
+    ap.add_argument("--html-only", action="store_true", help="alias for --skip-pdf; no PDF tools needed")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
@@ -493,13 +494,14 @@ def main() -> int:
     css = css.replace("__ACCENT__", meta.get("theme", {}).get("accent", "#f59e0b"))
     css = css.replace("__FOOTER__", (meta.get("footer") or meta.get("title", "Revision notes")).replace('"', "'"))
 
+    skip_pdf = args.skip_pdf or args.html_only
     requested = LAYERS if args.layer == "all" else (args.layer,)
     results: dict[str, dict] = {}
     all_warnings: list[str] = []
 
     for layer in requested:
         try:
-            result = build_layer(root, meta, layer, css, args.skip_pdf)
+            result = build_layer(root, meta, layer, css, skip_pdf)
         except SystemExit as exc:
             if layer == "overview":
                 raise
@@ -529,6 +531,7 @@ def main() -> int:
         "pdf": overview.get("pdf"),
         "readme": "README.md",
         "pages": overview.get("pages"),
+        "mode": "html-only" if skip_pdf else "pdf",
         "topics": [t.get("id") for t in meta.get("topics", [])],
         "layers": results,
         "warnings": all_warnings,
@@ -539,7 +542,11 @@ def main() -> int:
         print("\nWarnings")
         for w in all_warnings:
             print(f"  - {w}")
-    print("\nNEXT: run scripts/qa.py --layer all, then load skill `revision-tutor`.")
+    if skip_pdf:
+        print("\nHTML-only build complete. Open notes.html / deep-dive.html and print from the browser.")
+        print("No page map or PDF QA was generated. Load skill `revision-tutor` when ready.")
+    else:
+        print("\nNEXT: run scripts/qa.py --layer all, then load skill `revision-tutor`.")
     return 0
 
 

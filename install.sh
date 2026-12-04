@@ -29,4 +29,6 @@ for skill in revision-notes revision-tutor; do
 done
 
 echo
+echo "No sudo and no system packages were installed."
+echo "PDF output is optional; if WeasyPrint/Poppler are missing, use --html-only and print the HTML."
 echo "Done. Restart OpenCode or reload the session to pick up the skills."

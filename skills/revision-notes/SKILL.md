@@ -7,9 +7,9 @@ description: Create visual, exam-focused revision packs (HTML + PDF + README) wi
 
 Build a **two-layer visual revision pack**: a folder with
 
-- `notes.pdf` / `notes.html` — the **overview**: the map, formulas, one worked example, traps;
-- `deep-dive.pdf` / `deep-dive.html` — the **deep dive**: the full explanation of every topic and
-  subtopic, in the style of a good tutor;
+- `notes.html` / `notes.pdf` — the **overview**: the map, formulas, one worked example, traps;
+- `deep-dive.html` / `deep-dive.pdf` — the **deep dive**: the full explanation of every topic and
+  subtopic, in the style of a good tutor. PDFs are optional; HTML always works.
 - `README.md` and an agent-facing `.revision/` source tree.
 
 The output is the artifact bundle, not a long chat answer.
@@ -61,8 +61,11 @@ SKILL_DIR="$HOME/.config/opencode/skills/revision-notes"
 python3 "$SKILL_DIR/scripts/doctor.py"
 ```
 
-If a required tool is missing, give the install line from the doctor output and stop. Do not build a
-broken PDF.
+If Python 3.9+ is missing, stop and give the user a no-sudo Python installer link. If only the
+optional PDF tools are missing, continue in **HTML-only mode** (`--html-only`). Do not use `sudo`,
+Homebrew, or system package installs just to make a PDF.
+
+The skill install itself is only two folders and two symlinks. PDF generation is optional.
 
 ### 1. Check for an existing pack
 
@@ -154,8 +157,15 @@ Overview chapter minimum:
 python3 "$SKILL_DIR/scripts/build.py" --dir revision/<slug> --layer overview
 ```
 
-This writes `notes.html`, `notes.pdf`, `README.md`, and `.revision/page-map.json`. Tell the user the
-overview is ready and where it is. Then continue with the deep dive.
+If the PDF tools are unavailable, use:
+
+```bash
+python3 "$SKILL_DIR/scripts/build.py" --dir revision/<slug> --layer overview --html-only
+```
+
+This writes `notes.html`, `README.md`, and the overview HTML (no PDF/page map). Tell the user the
+overview is ready and where it is. They can read it in a browser and print to PDF from there. Then
+continue with the deep dive.
 
 ### 8. Write the deep dive
 
@@ -188,9 +198,9 @@ in §4.1a.
 python3 "$SKILL_DIR/scripts/build.py" --dir revision/<slug> --layer deep
 ```
 
-This writes `deep-dive.html`, `deep-dive.pdf`, and `.revision/deep-page-map.json`. Running
-`build.py` with no `--layer` builds overview first, prints that it is ready, then builds the deep
-dive.
+Add `--html-only` if PDF tools are unavailable. This writes `deep-dive.html` (and the PDF/page map
+when the tools exist). Running `build.py` with no `--layer` builds overview first, prints that it is
+ready, then builds the deep dive.
 
 ### 10. QA both layers
 
@@ -328,7 +338,8 @@ Trigger: the user asks to fix, expand, or add to an existing pack; or `revision-
 
 | Symptom | Fix |
 |---|---|
-| `weasyprint` missing | `pip install weasyprint`; check `doctor.py` |
+| `weasyprint` missing | Use `--html-only`; do not install system packages just to make a PDF. |
+| No Homebrew / no sudo | Install is only symlinks; build HTML-only, print from the browser. |
 | PDF has blank page | inspect contact sheet; remove `break-before`, add `avoid`, trim content |
 | Chart clipped at page top | `safe_chart.py` to rasterise; add 4 mm padding in CSS |
 | TOC has no page numbers | IDs must match; CSS `.toc-item::after { content: target-counter(attr(href), page) }` |

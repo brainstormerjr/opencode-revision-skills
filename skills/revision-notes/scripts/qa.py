@@ -26,6 +26,8 @@ def qa_layer(
     label: str,
 ) -> dict:
     if not pdf.exists():
+        print(f"\n[{label}]")
+        print(f"No PDF at {pdf.name}; skipped. HTML-only mode has no PDF QA.")
         return {"layer": label, "skipped": f"missing {pdf.name}"}
     if not shutil.which("pdftoppm"):
         raise SystemExit("pdftoppm not found. Install poppler-utils.")
